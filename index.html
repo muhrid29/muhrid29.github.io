@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DevSystem | Crafting Future-Ready Digital Solutions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#004299",
+                        "surface": "#10141a",
+                        "primary-fixed": "#97f999",
+                        "outline": "#899485",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#006e23",
+                        "tertiary": "#d5baff",
+                        "on-secondary-container": "#e7ebff",
+                        "on-primary-container": "#f9fff3",
+                        "surface-container": "#1c2026",
+                        "surface-bright": "#353940",
+                        "tertiary-container": "#895cd4",
+                        "on-tertiary-fixed-variant": "#5928a2",
+                        "on-tertiary": "#42008a",
+                        "on-secondary": "#002d6d",
+                        "on-secondary-fixed": "#001944",
+                        "surface-variant": "#31353c",
+                        "on-primary-fixed": "#002106",
+                        "background": "#10141a",
+                        "outline-variant": "#3f4a3d",
+                        "on-tertiary-container": "#fffcff",
+                        "tertiary-fixed": "#ecdcff",
+                        "primary": "#7bdb80",
+                        "inverse-on-surface": "#2d3137",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#d5baff",
+                        "on-primary-fixed-variant": "#005319",
+                        "on-tertiary-fixed": "#270057",
+                        "on-error": "#690005",
+                        "inverse-surface": "#dfe2eb",
+                        "surface-container-low": "#181c22",
+                        "secondary": "#afc6ff",
+                        "surface-container-high": "#262a31",
+                        "on-background": "#dfe2eb",
+                        "secondary-fixed-dim": "#afc6ff",
+                        "on-surface": "#dfe2eb",
+                        "surface-tint": "#7bdb80",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#10141a",
+                        "primary-container": "#238636",
+                        "secondary-fixed": "#d9e2ff",
+                        "on-primary": "#00390e",
+                        "on-surface-variant": "#becaba",
+                        "primary-fixed-dim": "#7bdb80",
+                        "surface-container-highest": "#31353c",
+                        "secondary-container": "#0064e0",
+                        "surface-container-lowest": "#0a0e14"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "code-md": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.25", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "code-md": ["14px", {"lineHeight": "1.45", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "1.5", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #10141a;
+            color: #dfe2eb;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bento-item {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            transition: border-color 0.2s ease;
+        }
+        .bento-item:hover {
+            border-color: #7bdb80;
+        }
+        .nav-active {
+            color: #7bdb80;
+            border-bottom: 2px solid #7bdb80;
+            padding-bottom: 0.25rem;
+        }
+    </style>
+</head>
+<body class="font-body-lg text-body-lg selection:bg-primary-container selection:text-white">
+<!-- TopNavBar -->
+<nav class="fixed w-full top-0 z-50 bg-surface border-b border-outline-variant">
+<div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary">DevSystem</div>
+<!-- Desktop Links -->
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-lg text-body-lg" href="#services">Services</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-lg text-body-lg" href="#portfolio">Portfolio</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-lg text-body-lg" href="#testimonials">Testimonials</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-lg text-body-lg" href="#contact">Contact</a>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded font-headline-md text-headline-md hover:opacity-80 transition-opacity">Get Started</button>
+</div>
+<!-- Mobile Menu Toggle (Simplified) -->
+<div class="md:hidden">
+<span class="material-symbols-outlined text-on-surface">menu</span>
+</div>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative min-h-[819px] flex items-center overflow-hidden px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<div class="lg:col-span-7 z-10">
+<div class="inline-block px-3 py-1 bg-surface-container border border-outline-variant rounded mb-6">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Version 4.0 Stable Build</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg md:text-[64px] md:leading-[1.1] font-extrabold text-on-surface mb-6 tracking-tight">
+                        Crafting Future-Ready <br/>
+<span class="text-primary">Digital Solutions</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-10 leading-relaxed">
+                        Precision-engineered software architecture for the modern web. We bridge the gap between complex technical challenges and elegant, scalable user experiences.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary-container text-on-primary-container px-8 py-4 rounded-lg font-headline-md text-headline-md font-bold hover:brightness-110 transition-all flex items-center gap-2">
+                            Get Started <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="bg-transparent border border-outline-variant text-on-surface px-8 py-4 rounded-lg font-headline-md text-headline-md font-bold hover:bg-surface-variant transition-all">
+                            View Projects
+                        </button>
+</div>
+</div>
+<div class="lg:col-span-5 relative hidden lg:block">
+<div class="relative w-full aspect-square bg-surface-container-high rounded-xl border border-outline-variant overflow-hidden p-6 group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent pointer-events-none"></div>
+<div class="font-code-md text-code-md text-primary opacity-40 mb-4">
+                            &gt; system_init --verbose<br/>
+                            &gt; loading_modules... [DONE]<br/>
+                            &gt; establishing_neural_link...
+                        </div>
+<img alt="Technical Abstract" class="w-full h-auto rounded border border-outline-variant shadow-2xl transition-transform duration-700 group-hover:scale-105" data-alt="A macro photograph of a high-performance computer circuit board with glowing green light paths and futuristic digital components. The scene is dominated by deep blacks and dark metallic grays, with vibrant green neon highlights creating a professional technical atmosphere. The lighting is sharp and focused, emphasizing the precision-engineered textures of the hardware in a minimalist tech-focused setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoDXmsqOAwRRSv81LXxelyyadEJGnH2uKZ6TAzOkj31awL-EeUT_kJ5ZJDX2VrqrjHOBFXJp6sGZfy9t3lduffjTpsf1qpfmO6mNsqd01hm5cl6OGKPEPUOr7iEzRvkPkagIpC6C01O28CHW89EjDehla_HFH-qlL_QdhjycgyDI-vcleqbBLeVNM8YXaHpYXGR48DOHVMRe_C7B_uTwmU2OYPOcgbBPAsxn_g9YMX2sg4hK7XpX3Zfb4IMowzfsNRlNPL6_qcY_yY"/>
+</div>
+</div>
+</div>
+<!-- Background Decorative Element -->
+<div class="absolute -right-20 top-1/4 w-96 h-96 bg-primary opacity-5 blur-[120px] pointer-events-none"></div>
+</section>
+<!-- Services Section (Bento Grid) -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest" id="services">
+<div class="max-w-container-max mx-auto">
+<div class="mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Core Competencies</h2>
+<div class="w-20 h-1 bg-primary"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bento-item p-8 rounded-xl flex flex-col justify-between h-80">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-6">layers</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Full-stack Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">End-to-end web applications built with TypeScript, React, and Node.js. Optimized for performance and security.</p>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-variant text-xs text-on-surface rounded">React</span>
+<span class="px-2 py-1 bg-surface-variant text-xs text-on-surface rounded">Node.js</span>
+</div>
+</div>
+<div class="bento-item p-8 rounded-xl flex flex-col justify-between h-80 md:col-span-2">
+<div class="flex flex-col md:flex-row gap-8">
+<div class="flex-1">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">account_tree</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Systems Architecture</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Designing robust, distributed systems and cloud infrastructure that scale with your user base. We prioritize zero-downtime and high availability.</p>
+</div>
+<div class="w-full md:w-1/3 bg-surface-container p-4 rounded border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[80px]" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+</div>
+</div>
+</div>
+<div class="bento-item p-8 rounded-xl flex flex-col justify-between h-80 md:col-span-2">
+<div class="flex flex-col md:flex-row-reverse gap-8 h-full">
+<div class="flex-1 flex flex-col justify-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">query_stats</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Technical Consulting</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Strategic guidance on technology stacks, code audits, and team scaling. We help you make informed decisions that save years of technical debt.</p>
+</div>
+<div class="w-full md:w-2/5 flex flex-col gap-2 justify-center">
+<div class="h-4 bg-primary/20 rounded w-full"></div>
+<div class="h-4 bg-primary/40 rounded w-5/6"></div>
+<div class="h-4 bg-primary rounded w-2/3"></div>
+</div>
+</div>
+</div>
+<div class="bento-item p-8 rounded-xl flex flex-col items-center justify-center text-center h-80 group cursor-pointer">
+<div class="w-16 h-16 rounded-full border-2 border-dashed border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-outline group-hover:text-primary">add</span>
+</div>
+<p class="mt-4 font-label-caps text-label-caps text-on-surface-variant uppercase">Custom Workflow</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Snippet -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop" id="portfolio">
+<div class="max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-16">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Selected Work</h2>
+<p class="text-on-surface-variant">A glimpse into our engineering portfolio.</p>
+</div>
+<a class="text-primary font-bold hover:underline hidden md:block" href="#">All Projects →</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Project 1 -->
+<div class="group">
+<div class="aspect-video bg-surface-container rounded-lg overflow-hidden border border-outline-variant mb-6">
+<img alt="Analytics Dashboard" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 grayscale group-hover:grayscale-0" data-alt="A sleek, professional dashboard interface displayed on a futuristic high-resolution monitor. The UI features dark mode aesthetics with deep charcoal backgrounds, vibrant green data visualization charts, and minimalist white typography. The room is a dark, modern workspace with soft ambient green lighting reflecting off glass surfaces. The style is ultra-clean, functional, and developer-focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP7aqWHG_KD7sSLQ4Q1ehzI0m53rBYlWoH51MzD26NGsKRjRbvIIqDNHQd0ER7y7RraKKy7EJX9Q-4Nt4XFk-nU7uDEV6Dmy8bGaSL9nBLFB4DPf2MjQchgolwkWjheGxFIf_yNmF6PV02rS5fXSeZWWm0lc90wYlZGKXTbHYmgE-dlhRXZPMo7E-4ZCapcvMg9aR-i42DglaEi4nYatD9loQ4hPyEd0hBtYF2BXf_ZosCFgZcnjwvY7RJzxFg718Q4KWa1EKqya6U"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-1">NeoQuant Analytics</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time data visualization for quantitative finance.</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">open_in_new</span>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group">
+<div class="aspect-video bg-surface-container rounded-lg overflow-hidden border border-outline-variant mb-6">
+<img alt="Cloud Infrastructure" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 grayscale group-hover:grayscale-0" data-alt="A conceptual representation of high-speed cloud infrastructure featuring glowing server racks in a deep blue and forest green server room. Minimalist light trails represent data movement between nodes. The atmosphere is cold, precise, and highly technological, emphasizing security and reliability. The visual uses a monochromatic dark theme with sharp, technical lines and high-contrast accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADKSGrzKwlbilciWM5TnZhF_HekTbZNN815aUBm6xJP--X1rbAkgr0wAyRr75iJbxqd366SHlt08171MgrO3w8FavSzQv9rUSIBfFeI4kBC65RGFNnj81CHMAUsMHR1_tVPElYREfmHY32z6EhfZhyPAfK4Frz3m3tdzZgJfnRTzc8vCL5gFx6UhguNXmNPwFxDQB7zJL0U868mB41WntAIvrFYBE8RMjP-49dwqpskF4vtMXrHNfiqDV5wkbQw7xbQgtdHuJsARUu"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-1">Helix Protocol</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Custom API gateway for high-throughput microservices.</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">open_in_new</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonial Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-low border-y border-outline-variant" id="testimonials">
+<div class="max-w-4xl mx-auto text-center">
+<span class="material-symbols-outlined text-primary text-6xl mb-8 opacity-50" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<p class="font-headline-lg text-headline-lg italic text-on-surface mb-10 leading-relaxed">
+                    "The DevSystem team doesn't just write code; they engineer longevity. Their systems-first approach saved us months of rework and allowed our platform to handle 10x traffic on launch day without a single hitch."
+                </p>
+<div class="flex items-center justify-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-variant border border-primary flex items-center justify-center font-bold text-primary">
+                        JD
+                    </div>
+<div class="text-left">
+<p class="font-headline-md text-headline-md text-on-surface">Jameson Darko</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">CTO, StreamLine Industries</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop" id="contact">
+<div class="max-w-container-max mx-auto">
+<div class="bg-surface-container rounded-2xl border border-outline-variant p-8 md:p-16 flex flex-col lg:flex-row gap-16 overflow-hidden relative">
+<!-- Decor -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2"></div>
+<div class="lg:w-1/2">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Ready to collaborate?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-md">
+                            We're currently accepting new projects for Q3. If you have a technical challenge that needs solving, let's start the conversation.
+                        </p>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">mail</span>
+<span class="font-code-md text-code-md">hello@devsystem.io</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<span class="font-code-md text-code-md">San Francisco, CA / Remote</span>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2">
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase">Full Name</label>
+<input class="w-full bg-background border border-outline-variant rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="John Doe" type="text"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase">Email Address</label>
+<input class="w-full bg-background border border-outline-variant rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="john@example.com" type="email"/>
+</div>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase">Message</label>
+<textarea class="w-full bg-background border border-outline-variant rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Briefly describe your project..." rows="4"></textarea>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-4 rounded-lg font-headline-md text-headline-md font-bold hover:opacity-90 transition-opacity" type="submit">
+                                Send Message
+                            </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-container-low border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="space-y-4">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">DevSystem</div>
+<p class="font-body-sm text-body-sm text-secondary">© 2024 DevSystem. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4 md:justify-end items-center">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Github</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">LinkedIn</a>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 64,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.bento-item, section h2').forEach(el => {
+            el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700', 'ease-out');
+            observer.observe(el);
+        });
+    </script>
+</body></html>
